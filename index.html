@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiszki GigaEz 🐴 Rasy koni</title>
+<title>Fiszki GigaEz 🐴 Rasy i maści koni</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -118,6 +118,11 @@
   .home-sub {
     font-size: 0.9rem; color: var(--text2);
     text-align: center; font-weight: 300; letter-spacing: 0.04em;
+  }
+  .chapter {
+    width: 100%; max-width: 820px; margin-top: 1.4rem;
+    font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 900;
+    color: var(--accent); border-bottom: 3px solid var(--accent); padding-bottom: 0.3rem;
   }
   .section-label {
     width: 100%; max-width: 820px; margin-top: 0.8rem;
@@ -348,8 +353,8 @@
 
 <!-- HOME -->
 <div id="screen-home">
-  <h1 class="home-title">Rasy <span class="hi">koni</span> 🐴</h1>
-  <p class="home-sub">Rozpoznaj rasę po zdjęciu, odwróć kartę i sprawdź opis</p>
+  <h1 class="home-title">Fiszki o <span class="hi">koniach</span> 🐴</h1>
+  <p class="home-sub">Rozpoznaj rasę lub maść po zdjęciu, odwróć kartę i sprawdź opis</p>
   <div id="home-content" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem"></div>
 </div>
 
@@ -394,7 +399,7 @@
   </div>
 </div>
 
-<footer>Fiszki zrobione na podstawie prezentacji „Rasy koni” (Aneta Adamczyk) 🐎</footer>
+<footer>Fiszki zrobione na podstawie prezentacji „Rasy koni” i „Maści koni” 🐎</footer>
 
 <script>
 // ============ DATA: rasy koni (treść i zdjęcia z prezentacji) ============
@@ -667,10 +672,123 @@ const BRANDS_PL = [
   { img:'img/pietno-pl-7.jpg', name:'Konik polski', info:['Księga stadna rasy konik polski','Piętno: jodełka w owalu'] },
 ];
 
+// ============ ROZDZIAŁ 2: MAŚCI KONI (prezentacja „Maści koni”) ============
+const COAT_GROUPS = {
+  jednolite: { emoji:'🎨', name:'Umaszczenia jednolite', desc:'Jeden barwnik w skórze i we włosach: biała, siwa, kasztanowata, gniada, kara, bułana…' },
+  zlozone:   { emoji:'🟤', name:'Umaszczenia złożone',   desc:'Różne barwy w oddzielnych plamach: srokata, tarantowata' },
+  mieszane:  { emoji:'🌗', name:'Umaszczenia mieszane',  desc:'Włosy różnej barwy obok siebie: dereszowata' },
+};
+const cp = (slug, n, caps) => photos('masc-' + slug, n, caps);
+const SHADE = 'Odcień maści kasztanowatej — zależy od natężenia barwnika';
+
+const COATS = [
+  // ---------- jednolite ----------
+  { name:'Maść biała', group:'jednolite', sub:'Umaszczenie jednolite', imgs:cp('biala',3,{2:'rybie oko'}),
+    facts:[['Skóra','różowa'],['Włosie, grzywa, ogon','białe'],['Oczy','pozbawione barwnika — „rybie oko”']],
+    notes:['Konie białe już się takie rodzą','Na jasnoróżowej, niepigmentowanej skórze rośnie śnieżnobiała sierść, często w chłodnym, niebieskawym odcieniu','Pigment występuje jedynie w tęczówkach oczu — takich koni nie można nazwać albinosami (u koni nie występują albinosy)','Maść biała charakteryzuje rasę American White Horse — kryterium kwalifikującym jest prawie wyłącznie maść']},
+
+  { name:'Maść siwa', group:'jednolite', sub:'Umaszczenie jednolite', imgs:cp('siwa',3,{2:'ciemnosiwa',3:'ciemnosiwa'}),
+    facts:[['Skóra','ciemna'],['Włosy','TYLKO białe lub białe z domieszką innego'],['Grzywa i ogon','białe, biało-czarne, czarne']],
+    notes:['Konie tej maści rodzą się ciemniejsze, potem siwieją','Duża zmienność — dlatego wpisuje się ją do dokumentów hodowlanych','Odmiany:','mlecznosiwa — tylko białe włosy','jabłkowita — ciemne włosy tworzą geometryczne kształty','hreczkowata — białe włosy i czerwone włosy w postaci skupiska plamek','dropiata = hreczkowata, ale plamki czarne','szpakowata — ogon i grzywa ciemne']},
+
+  { name:'Maść siwa jabłkowita', group:'jednolite', sub:'Odmiana maści siwej', imgs:cp('siwa-jablkowita',2,{2:'ciemnosiwa'}),
+    facts:[['Cecha','ciemne włosy tworzą geometryczne kształty (jabłka)']],
+    notes:['Maść siwa: ciemna skóra, tylko białe włosy lub białe z domieszką innego','Konie rodzą się ciemniejsze, potem siwieją']},
+
+  { name:'Maść siwa w hreczce (hreczkowata)', group:'jednolite', sub:'Odmiana maści siwej', imgs:cp('siwa-hreczkowata',2),
+    facts:[['Cecha','białe włosy i czerwone włosy w postaci skupiska plamek']],
+    notes:['dropiata = hreczkowata, ale plamki czarne','Maść siwa: ciemna skóra, tylko białe włosy lub białe z domieszką innego']},
+
+  { name:'Maść kasztanowata', group:'jednolite', sub:'Maść podstawowa', basic:true, imgs:cp('kasztanowata',3),
+    facts:[['Skóra','ciemna'],['Barwnik','czerwony — w skórze, włosach, grzywie i ogonie'],['Odcienie (wg natężenia barwnika)','jasnokasztanowata, ciemnokasztanowata']],
+    notes:[]},
+
+  { name:'Maść jasnokasztanowata', group:'jednolite', sub:'Odcień maści kasztanowatej', imgs:cp('jasnokasztanowata',2),
+    facts:[['Cechy kasztanowatej','ciemna skóra, czerwony barwnik w skórze i włosach, grzywie, ogonie']],
+    notes:[SHADE,'Nazywana też: izabelowata / palomino']},
+
+  { name:'Maść ciemnokasztanowata', group:'jednolite', sub:'Odcień maści kasztanowatej', imgs:cp('ciemnokasztanowata',1),
+    facts:[['Cechy kasztanowatej','ciemna skóra, czerwony barwnik w skórze i włosach, grzywie, ogonie']],
+    notes:[SHADE]},
+
+  { name:'Maść izabelowata (palomino)', group:'jednolite', sub:'Inaczej: palomino, jasnokasztanowata', imgs:cp('izabelowata',1),
+    facts:[['Sierść','jasnożółta'],['Grzywa i ogon','żółte / jaśniejsze'],['Odmiany','właściwa (skóra cielista, jasne kopyta); zwykła (skóra i kopyta ciemniejsze)'],['Odcienie','jasno-, złoto-, ciemno-']],
+    notes:[]},
+
+  { name:'Maść gniada', group:'jednolite', sub:'Maść podstawowa', basic:true, imgs:cp('gniada',2),
+    facts:[['Sierść','czerwonobrunatna o różnym natężeniu barwnika'],['Grzywa i ogon','ZAWSZE czarne'],['Kończyny','czarne do stawów skokowych i nadgarstkowych (nie zawsze)'],['Odcienie (wg natężenia barwnika)','jasnogniada, ciemnogniada, skarogniada']],
+    notes:[]},
+
+  { name:'Maść jasnogniada', group:'jednolite', sub:'Odcień maści gniadej', imgs:cp('jasnogniada',1),
+    facts:[['Cechy gniadej','sierść czerwonobrunatna, grzywa i ogon zawsze czarne']],
+    notes:['Odcień zależy od natężenia barwnika']},
+
+  { name:'Maść ciemnogniada', group:'jednolite', sub:'Odcień maści gniadej', imgs:cp('ciemnogniada',1),
+    facts:[['Cechy gniadej','sierść czerwonobrunatna, grzywa i ogon zawsze czarne']],
+    notes:['Odcień zależy od natężenia barwnika']},
+
+  { name:'Maść skarogniada', group:'jednolite', sub:'Odcień maści gniadej', imgs:cp('skarogniada',2),
+    facts:[['Cecha','podpalane pachwiny i podbrzusze'],['Cechy gniadej','grzywa i ogon zawsze czarne']],
+    notes:['Odcień zależy od natężenia barwnika']},
+
+  { name:'Maść kara', group:'jednolite', sub:'Maść podstawowa', basic:true, imgs:cp('kara',2),
+    facts:[['Skóra','czarna'],['Grzywa i ogon','czarne'],['Odmiany','wronokara — sierść bez połysku; kruczokara — sierść o dużym połysku']],
+    notes:[]},
+
+  { name:'Maść bułana', group:'jednolite', sub:'Umaszczenie jednolite', imgs:cp('bulana',6,{2:'czerwonobułana',3:'maść jelenia',5:'koń fiordzki'}),
+    facts:[['Sierść','żółta'],['Ogon, grzywa, dolne partie ciała','ciemne / czarne'],['Pręga','często ciemna pręga przez grzbiet; pręgowanie na podramieniu i podudziu'],['Uszy','ciemne'],['Odmiany','jasnobułana, ciemnobułana, wilczatobułana, czerwonobułana']],
+    notes:['Pręga występuje tylko u maści bułanej','Maść jelenia (bułana)','Koń fiordzki — maść bułana']},
+
+  { name:'Maść myszata (bułana)', group:'jednolite', sub:'Odmiana maści bułanej', imgs:cp('myszata',3,{1:'Konik polski — pręga na grzbiecie'}),
+    facts:[['Sierść, ogon, grzywa','barwy popielatej'],['Pręga','często ciemna pręga na grzbiecie i pręgowanie na kończynach'],['Nogi','powyżej stawu pęcinowego przyciemnione'],['Odcienie','jasno-, myszaty, ciemno-']],
+    notes:[]},
+
+  // ---------- złożone ----------
+  { name:'Maść srokata', group:'zlozone', sub:'Umaszczenie złożone', imgs:cp('srokata',5),
+    facts:[['Cecha','obok plam maści zasadniczej na pigmentowanej skórze występują białe plamy na niepigmentowanej skórze'],['Odmiany','gniadosrokate, karosrokate, kasztanosrokate, bułanosrokate, izabelowatosrokate']],
+    notes:[]},
+
+  { name:'Maść tarantowata', group:'zlozone', sub:'Umaszczenie złożone', imgs:cp('tarantowata',4,{1:'leopard',2:'leopard',3:'wzór derka',4:'duch'}),
+    facts:[['Wzory','leopard, wzór derka, duch']],
+    notes:['Odmiany:','1. Na maści białej — na całym ciele z głową i kończynami ciemne plamy (jabłka): gniado-, karo-, kasztanotarantowate','2. Obok maści zasadniczej maść siwa na zadzie, lędźwiach i grzbiecie z jabłkami; z wiekiem siwizna bardziej widoczna: tarantowo-gniade, kare, kasztanowate','3. Na maści zasadniczej duża biała plama (zad, lędźwie), a na niej ciemne plamy — nazywane od maści zasadniczej']},
+
+  // ---------- mieszane ----------
+  { name:'Maść dereszowata', group:'mieszane', sub:'Umaszczenie mieszane', imgs:cp('dereszowata',2,{1:'gniadodereszowata'}),
+    facts:[['Cecha','na tle maści zasadniczej innej niż siwa rozmieszczone są włosy białe'],['Gdzie przeważa maść zasadnicza','głowa, szyja i dolne partie ciała'],['Zmienność','umaszczenie zmienia się z porą roku']],
+    notes:[]},
+];
+
+const COAT_CONCEPTS = [
+  { q:'Czym jest umaszczenie (maść)?', a:[
+    'Uwarunkowana genetycznie barwa powłok ciała: skóra, włosy, widoczne błony śluzowe, części rogowe',
+    'U drobiu mówimy o ubarwieniu; u zwierząt dzikich — o umaszczeniu',
+    'Umaszczenie umożliwia identyfikację zwierzęcia',
+    'Maść ma odcienie zależne od intensywności barwnika; w każdym rodzaju umaszczenia mogą występować dodatkowe cechy i odznaki (odmiany)']},
+  { q:'Jak dzielimy maści (3 kryteria)?', a:[
+    'a) Ilość barwnika — jednolite (w skórze i we włosach tylko JEDEN barwnik) oraz niejednolite (WIELE barwników)',
+    'b) Sposób rozmieszczenia barwnika — złożone (różne barwy w oddzielnych plamach/okolicach ciała) i mieszane (włosy różnej barwy obok siebie)',
+    'c) Cecha rasowa — umaszczenie występujące tylko w obrębie jednej rasy / nierasowe (kilka umaszczeń w obrębie jednej rasy)']},
+  { q:'Jakie są maści podstawowe (zasadnicze)?', a:['Kasztanowata','Gniada','Kara'] },
+  { q:'Umaszczenie jednolite — co to znaczy?', a:[
+    'W skórze i we włosach występuje tylko JEDEN barwnik',
+    'Należą tu m.in.: biała, siwa, kasztanowata, izabelowata, gniada, kara, bułana, myszata']},
+  { q:'Umaszczenie złożone — co to znaczy?', a:[
+    'Różne barwy występują w oddzielnych plamach / okolicach ciała',
+    'Należą tu: srokata i tarantowata']},
+  { q:'Umaszczenie mieszane — co to znaczy?', a:[
+    'Włosy różnej barwy występują obok siebie',
+    'Przykład: maść dereszowata — na tle maści zasadniczej innej niż siwa rozmieszczone są włosy białe']},
+  { q:'Czy u koni występują albinosy?', a:[
+    'Nie. Koń biały ma różową skórę i białe włosie, ale pigment występuje w tęczówkach oczu',
+    'Maść biała charakteryzuje rasę American White Horse']},
+];
+
 // ============ DECKS ============
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 const breedCards = BREEDS.map(b => ({ type:'breed', ...b }));
+const coatCards = COATS.map(c => ({ type:'coat', ...c }));
+const coatConceptCards = COAT_CONCEPTS.map(c => ({ type:'concept', badge:'Maści koni — pojęcia', ...c }));
 const conceptCards = CONCEPTS.map(c => ({ type:'concept', ...c }));
 const brandCardsDe = BRANDS_DE.map(b => ({ type:'brand', ...b, sub:'Piętno niemieckie' }));
 const brandCardsPl = BRANDS_PL.map(b => ({ type:'brand', ...b, sub:'Piętno polskie' }));
@@ -680,6 +798,10 @@ const DECKS = {
   ...Object.fromEntries(Object.entries(GROUPS).map(([k,g]) =>
     ['g-'+k, { name:`${g.emoji} ${g.name}`, cards: breedCards.filter(c => c.group === k) }])),
   'concepts':  { name:'📖 Pojęcia i typy koni', cards: conceptCards },
+  'coats-all': { name:'🎨 Wszystkie maści koni', cards: coatCards },
+  ...Object.fromEntries(Object.entries(COAT_GROUPS).map(([k,g]) =>
+    ['c-'+k, { name:`${g.emoji} ${g.name}`, cards: coatCards.filter(c => c.group === k) }])),
+  'coat-concepts': { name:'📖 Maści — pojęcia i podział', cards: coatConceptCards },
   'brands-de': { name:'🔥 Piętna — rasy niemieckie', cards: brandCardsDe },
   'brands-pl': { name:'🔥 Piętna — rasy polskie', cards: brandCardsPl },
 };
@@ -697,6 +819,7 @@ function renderHome() {
       </div>
     </div>`;
   box.innerHTML = `
+    <div class="chapter">Rozdział 1 · Rasy koni</div>
     <div class="deck-grid">${deckHtml('breeds-all','🐴','Wszystkie rasy koni','Zdjęcia i opisy wszystkich ras z prezentacji',true)}</div>
     <div class="section-label">Rasy wg typu</div>
     <div class="deck-grid">${Object.entries(GROUPS).map(([k,g]) => deckHtml('g-'+k, g.emoji, g.name, g.desc)).join('')}</div>
@@ -705,7 +828,13 @@ function renderHome() {
       ${deckHtml('concepts','📖','Pojęcia i typy koni','Gorącokrwiste, zimnokrwiste, kłusaki, WKKW…')}
       ${deckHtml('brands-de','🔥','Piętna — rasy niemieckie','Rozpoznaj rasę po piętnie')}
       ${deckHtml('brands-pl','🔥','Piętna — rasy polskie','Rozpoznaj rasę po piętnie')}
-    </div>`;
+    </div>
+    <div class="chapter">Rozdział 2 · Maści koni</div>
+    <div class="deck-grid">${deckHtml('coats-all','🎨','Wszystkie maści koni','Zdjęcia i opisy maści z prezentacji „Maści koni”',true)}</div>
+    <div class="section-label">Maści wg rodzaju umaszczenia</div>
+    <div class="deck-grid">${Object.entries(COAT_GROUPS).map(([k,g]) => deckHtml('c-'+k, g.emoji, g.name, g.desc)).join('')}</div>
+    <div class="section-label">Teoria</div>
+    <div class="deck-grid">${deckHtml('coat-concepts','📖','Maści — pojęcia i podział','Co to maść, maści podstawowe, jednolite / złożone / mieszane')}</div>`;
 }
 
 // ============ STATE ============
@@ -792,14 +921,14 @@ function showPhoto() {
   front.innerHTML = `
     <div class="photo-bg" style="background-image:url('${p.f}')"></div>
     <img class="breed-img" src="${p.f}" alt="Zdjęcie konia">
-    ${p.cap ? `<div class="photo-cap">${esc(p.cap)}</div>` : ''}
+    ${p.cap && card.type !== 'coat' ? `<div class="photo-cap">${esc(p.cap)}</div>` : ''}
     ${card.imgs.length > 1 ? `<button class="photo-btn" onclick="event.stopPropagation(); nextPhoto()" title="Następne zdjęcie">📷 ${photoIdx+1} / ${card.imgs.length}</button>` : ''}
-    <div class="tap-hint">Jaka to rasa? Kliknij, aby zobaczyć odpowiedź</div>`;
+    <div class="tap-hint">${card.type === 'coat' ? 'Jaka to maść?' : 'Jaka to rasa?'} Kliknij, aby zobaczyć odpowiedź</div>`;
 }
 
 function nextPhoto() {
   const card = deck[idx];
-  if (!card || card.type !== 'breed' || card.imgs.length < 2) return;
+  if (!card || (card.type !== 'breed' && card.type !== 'coat') || card.imgs.length < 2) return;
   photoIdx = (photoIdx + 1) % card.imgs.length;
   showPhoto();
 }
@@ -826,13 +955,18 @@ function renderCard() {
   inner.classList.remove('flipped');
   photoIdx = 0;
 
-  if (card.type === 'breed') {
+  if (card.type === 'breed' || card.type === 'coat') {
     front.classList.add('has-img');
     showPhoto();
+    let facts = card.facts;
+    if (card.type === 'coat') {   // podpisy zdjęć nie mogą zdradzać odpowiedzi na przodzie karty
+      const caps = card.imgs.map((im, i) => im.cap ? `${i+1}: ${im.cap}` : '').filter(Boolean);
+      if (caps.length) facts = facts.concat([['Podpisy zdjęć', caps.join(' · ')]]);
+    }
     back.innerHTML = `<div class="back-scroll">
       <div class="back-name">${esc(card.name)}</div>
       <div class="back-sub">${esc(card.sub)}</div>
-      ${factsHtml(card.facts)}${notesHtml(card.notes)}</div>`;
+      ${factsHtml(facts)}${notesHtml(card.notes)}</div>`;
   } else if (card.type === 'brand') {
     front.classList.add('has-img');
     front.innerHTML = `
@@ -846,7 +980,7 @@ function renderCard() {
   } else {
     front.classList.remove('has-img');
     front.innerHTML = `
-      <div class="card-cat-badge">Pojęcia i typy koni</div>
+      <div class="card-cat-badge">${esc(card.badge || 'Pojęcia i typy koni')}</div>
       <div class="word-front-text">${esc(card.q)}</div>
       <div class="tap-hint">Kliknij, aby zobaczyć odpowiedź</div>`;
     back.innerHTML = `<div class="back-scroll">
