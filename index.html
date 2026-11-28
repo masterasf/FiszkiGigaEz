@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiszki GigaEz 🐴 Rasy koni</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0eb;
+    --surface: #ffffff;
+    --text: #2c2416;
+    --text2: #6b5c48;
+    --accent: #c0803a;
+    --card-front: #ffffff;
+    --card-back: #c0803a;
+    --card-back-text: #ffffff;
+    --nav-bg: #2c2416;
+    --nav-text: #f5f0eb;
+    --nav-active: #c0803a;
+    --shadow: rgba(44,36,22,0.18);
+    --border: rgba(44,36,22,0.1);
+    --tag-bg: #f0e8df;
+    --btn-nav: #e8ddd0;
+    --btn-nav-text: #2c2416;
+    --progress-bg: rgba(44,36,22,0.12);
+  }
+  body.theme-dark {
+    --bg: #12110f;
+    --surface: #242118;
+    --text: #f0e8d8;
+    --text2: #a89880;
+    --accent: #d4944a;
+    --card-front: #2e2b24;
+    --card-back: #d4944a;
+    --card-back-text: #12110f;
+    --nav-bg: #0a0908;
+    --nav-text: #e8dcc8;
+    --nav-active: #d4944a;
+    --shadow: rgba(0,0,0,0.45);
+    --border: rgba(255,255,255,0.07);
+    --tag-bg: #2e2b24;
+    --btn-nav: #2e2b24;
+    --btn-nav-text: #e8dcc8;
+    --progress-bg: rgba(255,255,255,0.1);
+  }
+  body.theme-pastel {
+    --bg: #fdf0f5;
+    --surface: #fff5f9;
+    --text: #3d1f2e;
+    --text2: #8a5070;
+    --accent: #d46fa0;
+    --card-front: #fff5f9;
+    --card-back: #d46fa0;
+    --card-back-text: #ffffff;
+    --nav-bg: #3d1f2e;
+    --nav-text: #fdf0f5;
+    --nav-active: #d46fa0;
+    --shadow: rgba(180,80,130,0.18);
+    --border: rgba(180,80,130,0.12);
+    --tag-bg: #f5d8ea;
+    --btn-nav: #f5d8ea;
+    --btn-nav-text: #3d1f2e;
+    --progress-bg: rgba(180,80,130,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    background: var(--nav-bg);
+    padding: 0 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.4rem;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+  .navbar-brand {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: var(--nav-active); padding: 0.8rem 0; flex-shrink: 0;
+    letter-spacing: -0.01em; cursor: pointer;
+  }
+  .navbar-brand span { color: var(--nav-text); font-weight: 400; }
+  .nav-right { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; }
+  .theme-dot {
+    width: 20px; height: 20px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s; flex-shrink: 0;
+  }
+  .theme-dot:hover { transform: scale(1.2); }
+  .theme-dot.active { border-color: #fff; transform: scale(1.15); }
+  .theme-dot.light  { background: linear-gradient(135deg,#f5f0eb,#c0803a); }
+  .theme-dot.dark   { background: linear-gradient(135deg,#2c2416,#d4944a); }
+  .theme-dot.pastel { background: linear-gradient(135deg,#fdf0f5,#d46fa0); }
+
+  /* HOME SCREEN */
+  #screen-home {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 2.5rem 1rem 3rem; gap: 1.2rem;
+  }
+  #screen-home.hidden { display: none; }
+  .home-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem,5vw,2.6rem);
+    font-weight: 900; text-align: center; line-height: 1.15;
+  }
+  .home-title .hi { color: var(--accent); }
+  .home-sub {
+    font-size: 0.9rem; color: var(--text2);
+    text-align: center; font-weight: 300; letter-spacing: 0.04em;
+  }
+  .section-label {
+    width: 100%; max-width: 820px; margin-top: 0.8rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text2);
+    border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;
+  }
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap: 1rem; width: 100%; max-width: 820px;
+  }
+  .deck-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px; padding: 1.2rem 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .deck-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px var(--shadow); border-color: var(--accent); }
+  .deck-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: var(--accent); border-radius: 14px 14px 0 0;
+  }
+  .deck-card.big { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
+  .deck-card.big .deck-emoji { margin: 0; font-size: 2.4rem; }
+  .deck-emoji { font-size: 1.8rem; margin-bottom: 0.4rem; display: block; }
+  .deck-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.02rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem;
+  }
+  .deck-desc { font-size: 0.74rem; color: var(--text2); font-weight: 300; margin-bottom: 0.25rem; line-height: 1.35; }
+  .deck-count { font-size: 0.78rem; color: var(--text2); font-weight: 700; }
+
+  /* STUDY SCREEN */
+  #screen-study {
+    display: none; flex-direction: column; align-items: center;
+    padding: 1.2rem 1rem 2rem;
+  }
+  #screen-study.active { display: flex; }
+
+  .study-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 580px; margin-bottom: 0.8rem; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .back-btn {
+    font-family: 'Lato', sans-serif; font-size: 0.8rem; font-weight: 700;
+    padding: 0.4rem 0.9rem; border-radius: 6px;
+    border: 2px solid var(--border); background: var(--btn-nav); color: var(--btn-nav-text);
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.04em;
+  }
+  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .deck-title-bar {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem; font-weight: 700; color: var(--text2); text-align: center; flex: 1;
+  }
+  .shuffle-btn {
+    font-size: 0.75rem; font-weight: 700; padding: 0.4rem 0.8rem;
+    border-radius: 6px; border: 2px solid var(--border);
+    background: transparent; color: var(--text2); cursor: pointer; transition: all 0.2s;
+  }
+  .shuffle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .progress-wrap { width: 100%; max-width: 580px; margin-bottom: 1.2rem; }
+  .progress-info { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text2); margin-bottom: 0.4rem; }
+  .progress-bar-bg { height: 5px; border-radius: 10px; background: var(--progress-bg); overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.4s ease; }
+
+  /* BIG CARD */
+  .card-stage {
+    width: 100%; max-width: 540px;
+    perspective: 1100px; user-select: none; margin-bottom: 1.5rem;
+  }
+  .card-inner {
+    position: relative; width: 100%; height: clamp(380px, 64vh, 520px);
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(.4,.2,.2,1);
+    border-radius: 18px; cursor: pointer;
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute; inset: 0; border-radius: 18px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.8rem; box-shadow: 0 8px 36px var(--shadow);
+  }
+  .card-face.front { background: var(--card-front); border: 2px solid var(--border); }
+  .card-face.back  { background: var(--card-back); transform: rotateY(180deg); justify-content: flex-start; padding: 0; overflow: hidden; }
+
+  /* photo front */
+  .card-face.front.has-img { padding: 0; overflow: hidden; background: #1c1a16; }
+  .photo-bg {
+    position: absolute; inset: -20px; background-size: cover; background-position: center;
+    filter: blur(22px) brightness(0.65); transform: scale(1.1);
+  }
+  .photo-bg.white { filter: none; background: #fff; }
+  .breed-img {
+    position: relative; width: 100%; height: 100%;
+    object-fit: contain; display: block; z-index: 1;
+  }
+  .photo-bg.white + .breed-img { padding: 1rem; }
+  .photo-btn {
+    position: absolute; top: 0.7rem; right: 0.7rem; z-index: 3;
+    font-family: 'Lato', sans-serif; font-size: 0.72rem; font-weight: 700;
+    background: rgba(0,0,0,0.55); color: #fff; border: none;
+    padding: 0.35rem 0.7rem; border-radius: 14px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .photo-btn:hover { background: rgba(0,0,0,0.8); }
+  .photo-cap {
+    position: absolute; top: 0.7rem; left: 0.7rem; z-index: 3;
+    font-size: 0.72rem; font-weight: 700; background: rgba(0,0,0,0.55); color: #fff;
+    padding: 0.35rem 0.7rem; border-radius: 14px; max-width: 55%;
+  }
+
+  .tap-hint {
+    position: absolute; bottom: 0.8rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.62rem; color: var(--text2); opacity: 0.8; z-index: 3;
+    white-space: nowrap; letter-spacing: 0.05em;
+    background: var(--card-front); padding: 0.2rem 0.6rem;
+    border-radius: 10px; border: 1px solid var(--border);
+  }
+  .has-img .tap-hint { background: rgba(0,0,0,0.55); color: #fff; border: none; opacity: 1; }
+
+  .word-front-text {
+    font-family: 'Lato', sans-serif;
+    font-size: clamp(1.05rem,4vw,1.5rem); font-weight: 700;
+    color: var(--text); text-align: center; line-height: 1.4;
+  }
+  .card-cat-badge {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text2);
+    background: var(--tag-bg); padding: 0.25rem 0.7rem;
+    border-radius: 20px; margin-bottom: 1rem; text-align: center;
+  }
+
+  /* back */
+  .back-scroll {
+    width: 100%; height: 100%; overflow-y: auto; padding: 1.5rem 1.5rem 2.2rem;
+    color: var(--card-back-text); -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .card-face.back::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28px;
+    background: linear-gradient(to bottom, transparent, var(--card-back));
+    border-radius: 0 0 18px 18px; pointer-events: none;
+  }
+  .back-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem,4.5vw,1.9rem); font-weight: 900;
+    line-height: 1.2; text-align: center;
+  }
+  .back-sub {
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    text-align: center; opacity: 0.85; margin: 0.35rem 0 1rem;
+  }
+  .facts { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
+  .fact {
+    display: flex; gap: 0.6rem; font-size: 0.85rem; line-height: 1.35;
+    background: rgba(255,255,255,0.16); border-radius: 8px; padding: 0.4rem 0.65rem;
+  }
+  body.theme-dark .fact { background: rgba(0,0,0,0.12); }
+  .fact dt { font-weight: 700; flex: 0 0 38%; max-width: 8.5rem; }
+  .fact dd { flex: 1; }
+  .notes { list-style: none; display: grid; gap: 0.3rem; }
+  .notes li { font-size: 0.84rem; line-height: 1.4; padding-left: 1rem; position: relative; }
+  .notes li::before { content: '•'; position: absolute; left: 0.1rem; font-weight: 900; }
+  .notes li.sub { font-weight: 700; margin-top: 0.4rem; padding-left: 0; }
+  .notes li.sub::before { content: ''; }
+  .concept-answer { font-size: 0.95rem; line-height: 1.5; }
+
+  /* NAV BUTTONS */
+  .nav-buttons { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .nav-arrow {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 2px solid var(--border); background: var(--btn-nav); color: var(--btn-nav-text);
+    font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .nav-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .nav-arrow:disabled { opacity: 0.28; cursor: default; }
+  .flip-big-btn {
+    font-family: 'Lato', sans-serif; font-size: 0.85rem; font-weight: 700;
+    padding: 0.65rem 2rem; border-radius: 8px;
+    border: 2px solid var(--accent); background: var(--accent); color: var(--card-back-text);
+    cursor: pointer; transition: opacity 0.2s; letter-spacing: 0.04em;
+  }
+  .flip-big-btn:hover { opacity: 0.85; }
+
+  .key-hint { font-size: 0.68rem; color: var(--text2); margin-top: 0.9rem; opacity: 0.7; text-align: center; }
+  .key-hint kbd {
+    display: inline-block; padding: 0.1rem 0.4rem;
+    border-radius: 4px; border: 1px solid var(--border);
+    background: var(--btn-nav); font-size: 0.68rem; font-family: inherit;
+  }
+
+  /* done screen */
+  .done-msg { text-align: center; padding: 1.5rem 1rem; }
+  .done-msg .big { font-size: 3rem; }
+  .done-msg h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; margin: 0.5rem 0 0.3rem; color: var(--text); }
+  .done-msg p { color: var(--text2); font-size: 0.88rem; margin-bottom: 1rem; }
+  .restart-btn {
+    font-family: 'Lato', sans-serif; font-size: 0.85rem; font-weight: 700;
+    padding: 0.6rem 1.8rem; border-radius: 8px;
+    border: 2px solid var(--accent); background: var(--accent); color: var(--card-back-text);
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .restart-btn:hover { opacity: 0.85; }
+
+  footer {
+    text-align: center; padding: 1.5rem 1rem; color: var(--text2);
+    font-size: 0.75rem; border-top: 1px solid var(--border); margin-top: 1rem;
+  }
+</style>
+</head>
+<body class="theme-light">
+
+<nav class="navbar">
+  <div class="navbar-brand" onclick="goHome()">Fiszki <span>GigaEz 🐴</span></div>
+  <div class="nav-right">
+    <div class="theme-dot light active" data-theme="theme-light" title="Jasny"></div>
+    <div class="theme-dot dark"   data-theme="theme-dark"   title="Ciemny"></div>
+    <div class="theme-dot pastel" data-theme="theme-pastel" title="Pastelowy"></div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="screen-home">
+  <h1 class="home-title">Rasy <span class="hi">koni</span> 🐴</h1>
+  <p class="home-sub">Rozpoznaj rasę po zdjęciu, odwróć kartę i sprawdź opis</p>
+  <div id="home-content" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem"></div>
+</div>
+
+<!-- STUDY -->
+<div id="screen-study">
+  <div class="study-topbar">
+    <button class="back-btn" onclick="goHome()">← Powrót</button>
+    <div class="deck-title-bar" id="study-deck-name"></div>
+    <button class="shuffle-btn" onclick="shuffleDeck()">🔀 Losowo</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="progress-label">1 / 1</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="card-stage" id="card-stage">
+    <div class="card-inner" id="card-inner" onclick="flipCard()">
+      <div class="card-face front" id="card-front-face"></div>
+      <div class="card-face back"  id="card-back-face"></div>
+    </div>
+  </div>
+
+  <div class="nav-buttons" id="nav-buttons-wrap">
+    <button class="nav-arrow" id="btn-prev" onclick="prevCard()" title="Poprzednia">&#8592;</button>
+    <button class="flip-big-btn" onclick="flipCard()">Odwróć kartę</button>
+    <button class="nav-arrow" id="btn-next" onclick="nextCard()" title="Następna">&#8594;</button>
+  </div>
+
+  <div class="key-hint" id="key-hint-wrap">
+    <kbd>←</kbd> poprzednia &nbsp;|&nbsp; <kbd>Spacja</kbd> odwróć &nbsp;|&nbsp; <kbd>→</kbd> następna &nbsp;|&nbsp; <kbd>F</kbd> następne zdjęcie
+  </div>
+
+  <div class="done-msg" id="done-msg" style="display:none">
+    <div class="big">🎉</div>
+    <h2>Brawo!</h2>
+    <p>Przeszedłeś przez wszystkie fiszki w tym zestawie.</p>
+    <button class="restart-btn" onclick="restartDeck()">Zacznij od nowa</button>
+  </div>
+</div>
+
+<footer>Fiszki zrobione na podstawie prezentacji „Rasy koni” (Aneta Adamczyk) 🐎</footer>
+
+<script>
+// ============ DATA: rasy koni (treść i zdjęcia z prezentacji) ============
+const GROUPS = {
+  wierzchowe:   { emoji:'🏇', name:'Gorącokrwiste — typ wierzchowy',          desc:'Pełna krew angielska, czysta krew arabska, angloarab' },
+  klusaki:      { emoji:'🛞', name:'Gorącokrwiste — kłusaki',                 desc:'Typ pospieszno-pociągowy: orłowski, francuski, amerykański, rosyjski' },
+  wszechstronne:{ emoji:'🏅', name:'Typ wszechstronnie użytkowy',             desc:'Rasy polskie, niemieckie półkrwi, quarter horse, lipicański' },
+  zimnokrwiste: { emoji:'🐘', name:'Zimnokrwiste — typ pociągowy',            desc:'Shire, perszeron, belgijski, ardeński, bretoński, fryzyjski' },
+  polskie:      { emoji:'🇵🇱', name:'Polskie zimnokrwiste — pośpieszno-robocze', desc:'Sokólski, lidzbarsko-warmiński, łowicko-sochaczewski, sztumski' },
+  juczne:       { emoji:'🐴', name:'Typ juczny — kuce i konie prymitywne',    desc:'Konik polski, hucuł, haflinger, szetlandzki, fiordzki, feliński, dulmeński' },
+};
+
+// photos(slug, n, {index: 'podpis'}) -> lista zdjęć img/<slug>-<i>.jpg
+function photos(slug, n, caps = {}) {
+  return Array.from({length:n}, (_, i) => ({ f:`img/${slug}-${i+1}.jpg`, cap: caps[i+1] || '' }));
+}
+
+const BREEDS = [
+  // ---------- Gorącokrwiste — typ wierzchowy ----------
+  { name:'Pełna krew angielska (xx)', group:'wierzchowe', sub:'Anglia · tabliczka czerwona',
+    imgs:photos('pelna-krew-angielska',2),
+    facts:[['Wysokość w kłębie','ok. 150–170 cm'],['Masa ciała','ok. 510–560 kg'],['Umaszczenie','najczęściej gniade, kasztanowate'],['Użytkowanie','sporty konne, wyścigi']],
+    notes:['Sylwetka sucha, wysokonożna','Głowa pełna wyrazu, mała lub średnia, sucha, zwykle o prostym profilu','Cecha charakterystyczna: skośnie położona łopatka — większa szybkość w galopie','Sucha tkanka, długi i wysoki kłąb, grzbiet krótki i mocny','Zad dobrze umięśniony, lekko nachylony, o długich dźwigniach','Klatka piersiowa długa, płaska, głęboka','Żywy temperament, szybkie; muszą być żywione obficie','Słabe wyniki rozrodu, wysoki odsetek ciąż bliźniaczych','Selekcja na dzielność i szybkość w galopie i cwale → częste wady postawy','Częste kontuzje kończyn przednich']},
+
+  { name:'Czysta krew arabska (oo)', group:'wierzchowe', sub:'Tabliczka niebieska',
+    imgs:photos('czysta-krew-arabska',5),
+    facts:[['Wysokość w kłębie','145–155 cm'],['Masa ciała','ok. 400–450 kg'],['Umaszczenie','najczęściej siwe, gniade, kasztanowate; bardzo rzadko kare']],
+    notes:['Sylwetka wpisana w kwadrat','Mała, sucha głowa o profilu szczupaczym (wklęsłym) lub prostym','Długa łabędzia szyja, szeroko rozwarte nozdrza','Zad krótki i poziomy, ogon wysoko osadzony, noszony z odsadą','Nogi suche, doskonałej jakości; kopyta twarde i wytrzymałe','Rasa późno dojrzewająca, długowieczna, bardzo szlachetna','Mocna, sucha konstytucja, głęboka klatka piersiowa','Żywy i łagodny temperament','Chody lekkie: galop szybki i wytrzymały, kłus bardzo szlachetny (jakby koń unosił się w powietrzu), stęp bywa zbyt krótki']},
+
+  { name:'Koń angloarabski (xxoo)', group:'wierzchowe', sub:'Typ wierzchowy',
+    imgs:photos('angloarab',1),
+    facts:[['Pochodzenie','koń angielski skrzyżowany z arabskim'],['Wysokość w kłębie','155–165 cm'],['Umaszczenie','najczęściej kasztanowate, gniade, siwe']],
+    notes:['Gorący temperament i inteligencja; bywa trudny do opanowania','Głowa szlachetna, szyja dobrze zbudowana','Łopatki długie i ukośne, kłąb wyraźny, grzbiet mocny, klatka głęboka','Zad mocny, dobrze umięśniony, lekko ścięty; ogon noszony elegancko','Kończyny suche o wyraźnych stawach, kopyta małe i twarde; postawa bywa nieprawidłowa','Chody płaskie i wydajne, dobry galop, duże zdolności skokowe','Szybkie i zwinne','Potomstwo arabskiej klaczy i angielskiego ogiera jest mniejsze i ma niższą wartość rynkową niż źrebię arabskiego ogiera i angielskiej klaczy']},
+
+  // ---------- Kłusaki ----------
+  { name:'Kłusak orłowski', group:'klusaki', sub:'Rosja · typ pospieszno-pociągowy',
+    imgs:photos('klusak-orlowski',2),
+    facts:[['Wysokość w kłębie','ok. 145–170 cm'],['Masa ciała','ok. 510–540 kg'],['Umaszczenie','kasztanowate, siwe, kare lub gniade']],
+    notes:['Sylwetka masywniejsza, ale sucha','Ma obszerny krok — kłus','W typie konia arabskiego i w typie konia półkrwi angielskiej']},
+
+  { name:'Kłusak francuski', group:'klusaki', sub:'Francja · typ pospieszno-pociągowy',
+    imgs:photos('klusak-francuski',3),
+    facts:[['Umaszczenie','kasztanowata, skarogniada, gniada; czasem dereszowate']],
+    notes:['Koń doskonałej klasy — z wyglądu, temperamentu i charakteru przypomina dużego, silnego konia pełnej krwi angielskiej','Kłusaki zaprzęgowe są nieco mniejsze niż wierzchowe','Aby wpisać konia do księgi stadnej, musi przebiec kłusem kilometr w czasie nie dłuższym niż 1 min 42 s']},
+
+  { name:'Kłusak amerykański', group:'klusaki', sub:'USA · typ pospieszno-pociągowy',
+    imgs:photos('klusak-amerykanski',1),
+    facts:[['Wysokość w kłębie','zwykle nie więcej niż 160 cm (niżej niż kłusaki europejskie)'],['Umaszczenie','przeważnie gniade, ciemnogniade, kasztan']],
+    notes:['Uważane za najszybsze kłusaki i inochodźce na świecie','Duży wpływ na rasę miał ogier pełnej krwi angielskiej','Głowa o prostym profilu','Kończyny z silnym przedramieniem, twarde, nieduże kopyta','Klatka piersiowa głęboka; czasem przebudowanie (zad wyższy od kłębu)','Grzbiet dość krótki']},
+
+  { name:'Kłusak rosyjski', group:'klusaki', sub:'Rosja · typ pospieszno-pociągowy',
+    imgs:photos('klusak-rosyjski',1),
+    facts:[['Pochodzenie','krzyżówka kłusaka orłowskiego z amerykańskim'],['Dojrzałość','późno; szczyt sprawności w wieku 5–6 lat']],
+    notes:['Mocna konstytucja; typem i sylwetką przypomina orłowskiego, ale jest lżejszy i szybszy','Głowa prosta, ładnie ukształtowana, na długiej i proporcjonalnej szyi','Kończyny dobrze umięśnione, łopatki ukośne, czasem krowia postawa','Ścięgna mocne, kopyta zaokrąglone o bardzo wytrzymałym rogu']},
+
+  // ---------- Wszechstronnie użytkowe ----------
+  { name:'Rasa małopolska (m)', group:'wszechstronne', sub:'Rasa rodzima · półkrew a-a',
+    imgs:photos('malopolska',2),
+    facts:[['Użytkowanie','wszechstronne: pociągowy, wierzchowy'],['Wysokość w kłębie','ok. 158–165 cm'],['Masa ciała','ok. 450–500 kg'],['Umaszczenie','gniade; bywa siwe, kasztanowate i kare']],
+    notes:['Sylwetka sucha','Szlachetny wygląd, harmonijna budowa, sucha konstytucja','Żywy temperament, łagodny charakter','Wysoka plenność, długowieczne','Niewybredne, dobre wykorzystanie paszy, duża wytrzymałość']},
+
+  { name:'Rasa wielkopolska (wlkp)', group:'wszechstronne', sub:'Rasa zachowawcza · półkrew angielska',
+    imgs:photos('wielkopolska',3),
+    facts:[['Użytkowanie','wszechstronne: pociągowy, wierzchowy'],['Wysokość w kłębie','ok. 160–168 cm w wieku 3 lat; ogier 162–170 cm'],['Masa ciała','ok. 540–570 kg'],['Umaszczenie','wszystkie maści']],
+    notes:['Sylwetka sucha','Głowa szlachetna, szyja długa i prawidłowo osadzona','Długie łopatki (jak u koni wierzchowych), kłąb wyraźnie zaznaczony','Kłoda zwięzła, głęboka','Zad mocny, ścięty, doskonale umięśniony','Kończyny solidne, długie i suche, bez szczotek pęcinowych']},
+
+  { name:'Rasa śląska (śl)', group:'wszechstronne', sub:'Rasa zachowawcza · półkrew angielska',
+    imgs:photos('slaska',3,{2:'stary typ',3:'nowy typ'}),
+    facts:[['Użytkowanie','wszechstronne: zaprzęgowy, wierzchowy'],['Pochodzenie','ogiery oldenbursko-fryzyjskie + miejscowe klacze śląskie'],['Wysokość w kłębie','ok. 168–170 cm'],['Masa ciała','klacz ok. 700 kg, ogier ok. 720 kg'],['Umaszczenie','przeważnie gniade; też kare, kasztanowate']],
+    notes:['Sylwetka masywna','Jedna z najcięższych europejskich ras typu gorącokrwistego','a) STARY TYP — gorącokrwisty, zaprzęgowy','Duże ramy, mocna konstytucja, sylwetka w formie prostokąta, harmonijna budowa','Głowa ciężka, koścista, garbonosa','Maść gniada, ciemnogniada, skarogniada, kara','Klacze 158–168 cm, ogiery 160–170 cm','b) NOWY TYP — wierzchowy','Sucha konstytucja, większa szlachetność','Szyja dłuższa i bardziej wyniosła, łopatka bardziej ukośna, zad bardziej spadzisty','Wysokość 162–168 cm, ogiery 164–170 cm']},
+
+  { name:'Polski koń sportowy (szlachetna półkrew)', group:'wszechstronne', sub:'Populacja do sportu jeździeckiego',
+    imgs:photos('polski-kon-sportowy',5,{2:'typ ujeżdżeniowy',3:'typ skokowy',4:'typ WKKW'}),
+    facts:[['Pochodzenie','klacze wielkopolskie, małopolskie i zagraniczne × ogiery wpisane do ksiąg WBFSH'],['Wysokość w kłębie','160–170 cm'],['Umaszczenie','wszystkie maści podstawowe']],
+    notes:['Głowa o profilu prostym, mocna budowa i kończyny, ścięty zad','Popularne w Polsce, także w sporcie amatorskim i rekreacyjnym','3 TYPY:','Skokowy — potęga skoku, baskil, energia, duże ramy, 164–175 cm, mocno umięśniony zad i silny grzbiet','Ujeżdżeniowy — harmonijna budowa, chętnie współpracuje z człowiekiem, odpowiedni temperament, uroda i efektowne chody','WKKW — średnie wymiary, bardzo duża odporność i wytrzymałość (aparat ruchu, układ kostno-szkieletowy), dzielność, siła, harmonijna budowa']},
+
+  { name:'Koń trakeński (trak.)', group:'wszechstronne', sub:'Niemiecka półkrew angielska',
+    imgs:photos('trakenski',1),
+    facts:[['Użytkowanie','skoki, WKKW, ujeżdżenie'],['Wysokość w kłębie','160–175 cm'],['Umaszczenie','jednolite, raczej nie siwe']],
+    notes:['Głowa szlachetna z dużymi oczami, szyja długa, dobrze ukształtowana','Kłąb dość krótki, ale wysoki i dobrze zarysowany','Pierś szeroka, łopatki długie i skośne','Grzbiet średnio długi, silny; zad lekko opadający, dobrze umięśniony','Nogi delikatne, ale suche i o mocnej kości','Spokojny charakter, przyjazne, chętne do pracy, szybko się uczą']},
+
+  { name:'Koń holsztyński (holszt.)', group:'wszechstronne', sub:'Niemiecka półkrew angielska',
+    imgs:photos('holsztynski',1),
+    facts:[['Wysokość w kłębie','160–170 cm'],['Umaszczenie','przeważa gniade (wszystkie odcienie)'],['Znakowanie','piętno']],
+    notes:['Konie ciężkie, ale energiczne, o żywym temperamencie','Do powozu i pod wierzch']},
+
+  { name:'Koń hanowerski (han.)', group:'wszechstronne', sub:'Niemiecka półkrew angielska',
+    imgs:photos('hanowerski',1),
+    facts:[['Użytkowanie','skoki'],['Wysokość w kłębie','ok. 162–175 cm'],['Umaszczenie','wszystkie jednolite; zwykle kasztanowate i gniade, też kare z białymi odznakami'],['Znakowanie','piętno']],
+    notes:['Duży; szyja długa i wysoko osadzona, łopatki ukośne, pierś muskularna, kłąb wysoki','Głowa średniej wielkości z wysokim czołem, łagodne spojrzenie','Grzbiet dość długi, kłoda szeroka i głęboka','Zad muskularny, czasem nieco płaski i kanciasty','Kończyny solidne, stawy wyraźne, mocne, kopyta duże']},
+
+  { name:'Koń westfalski (westf.)', group:'wszechstronne', sub:'Niemiecka półkrew angielska',
+    imgs:photos('westfalski',1),
+    facts:[['Pochodzenie','krzyżowanie konia trakeńskiego, hanowerskiego i pełnej krwi angielskiej'],['Użytkowanie','skoki, ujeżdżenie, WKKW, rekreacja'],['Wysokość w kłębie','ok. 165–175 cm']],
+    notes:['Proporcjonalna budowa, długa szyja, wyraźny kłąb, długi grzbiet','Dobrze umięśnione kończyny tylne','Głowa sucha, średniej wielkości, zazwyczaj o prostym profilu','Jedna z ras osiągających najlepsze wyniki w jeździectwie']},
+
+  { name:'Koń oldenburski (old.)', group:'wszechstronne', sub:'Niemiecka półkrew angielska',
+    imgs:photos('oldenburski',1),
+    facts:[['Użytkowanie','skoki przez przeszkody'],['Wysokość w kłębie','165–175 cm'],['Umaszczenie','zwykle skarogniade, kare, gniade; rzadziej kasztanowate, siwe']],
+    notes:['Najcięższa spośród niemieckich ras gorącokrwistych','Nowoczesny koń sportowy, uszlachetniany rasami lżejszymi','Głowa o profilu prostym lub lekko garbonosym; szyja dobrze uformowana','Łopatki długie, skośne; kłąb mocny','Grzbiet średniej długości, czasem nieco miękki','Zad lekko ścięty, muskularny; kłoda szeroka i głęboka','Kończyny suche, silne; dobra mechanika ruchu we wszystkich chodach']},
+
+  { name:'Quarter Horse', group:'wszechstronne', sub:'Ameryka',
+    imgs:photos('quarter-horse',1),
+    facts:[['Użytkowanie','wierzch, zaprzęgi'],['Wysokość w kłębie','148–155 cm'],['Umaszczenie','wszystkie maści podstawowe']],
+    notes:['Głowa delikatna, klinowata; małe uszy, duże oczy','Szyja prosta, nisko osadzona, skąpa grzywa','Łopatki długie, kłąb szeroki, średnio zarysowany','Grzbiet mocny, klatka piersiowa głęboka i szeroka','Zad ścięty, długi, obficie umięśniony','Ogon osadzony nisko, skąpo owłosiony','Kończyny mocne i suche, kopyta małe, bez szczotek']},
+
+  { name:'Koń lipicański', group:'wszechstronne', sub:'Austro-Węgry / Słowenia',
+    imgs:photos('lipicanski',1),
+    facts:[['Wysokość w kłębie','148–160 cm'],['Umaszczenie','siwe, rzadziej kare i gniade'],['Charakter','posłuszny, inteligentny, wyniosły']],
+    notes:['Zwarta budowa, silnie umięśniony zad, suche i mocne kończyny','Grzywa pofalowana','Rodzą się karogniade lub kare — dopiero między 6. a 10. rokiem życia maść zmienia się na siwą']},
+
+  // ---------- Zimnokrwiste ----------
+  { name:'Shire (czyt. szajr)', group:'zimnokrwiste', sub:'Wielka Brytania · typ pociągowy',
+    imgs:photos('shire',4),
+    facts:[['Wysokość w kłębie','173–178 cm (do 2 m)'],['Masa ciała','900–1100 kg'],['Umaszczenie','gniade, kasztanowate, skarogniade, kare']],
+    notes:['Najwyższe i najcięższe konie na świecie','Przysadzista budowa, harmonijna, silnie umięśnione, długonogie, krótki tułów, szeroka pierś','Bardzo obfite, jedwabiste szczotki pęcinowe — zaczynają się już od stawu skokowego','Głowa o szerokim, często garbonosym profilu, na wysoko osadzonej szyi','Na głowie łysiny, strzałki, gwiazdki','Krótki, gęsty ogon i gęsta grzywa']},
+
+  { name:'Perszeron', group:'zimnokrwiste', sub:'Francja · typ pociągowy',
+    imgs:photos('perszeron',3),
+    facts:[['Wysokość w kłębie','155–185 cm'],['Masa ciała','1000–1200 kg'],['Umaszczenie','siwa, kara; w skrajnych przypadkach tarantowata']],
+    notes:['Konie kościste i masywne']},
+
+  { name:'Koń belgijski (belgi)', group:'zimnokrwiste', sub:'Typ pociągowy · brabant, flamand',
+    imgs:photos('belgijski',4),
+    facts:[['Wysokość w kłębie','do 170 cm'],['Masa ciała','750–1200 kg'],['Umaszczenie','najczęściej dereszowate, kasztanowate, gniade, kare']],
+    notes:['Zwany też brabantem, koniem flamandzkim lub flamandem','Jedna z najsilniejszych i najmocniejszych ras koni; ogromna siła i niezwykle łagodne usposobienie','Do ciężkiego transportu i poprawiania innych ras ciężkich','Lekka głowa, głęboka klatka piersiowa, na nogach obfite szczotki pęcinowe']},
+
+  { name:'Koń ardeński', group:'zimnokrwiste', sub:'Belgia / Francja · typ pociągowy',
+    imgs:photos('ardenski',3),
+    facts:[['Wysokość w kłębie','155–163 cm'],['Masa ciała','800–1000 kg'],['Umaszczenie','gniade, kasztanowate, dereszowate, siwe']],
+    notes:['Przysadzista budowa, obfite szczotki pęcinowe','Kończyny krótkie, mocne; głęboka klatka piersiowa','Głowa o profilu garbonosym lub prostym; uszy nieproporcjonalnie małe, stojące','Kłoda szeroka, potężna; szyja krótka, silna','Zad bardzo mocno umięśniony, skośny; łopatki długie, ukośne → duża siła ciągu','Cechy: niebywała wytrzymałość, doskonałe wykorzystanie paszy, pracowitość, dobry charakter']},
+
+  { name:'Koń bretoński', group:'zimnokrwiste', sub:'Francja · typ pociągowy',
+    imgs:photos('bretonski',1),
+    facts:[['Wysokość w kłębie','152–162 cm'],['Masa ciała','500–600 kg'],['Umaszczenie','kasztanowate, dereszowato-kasztanowate, gniade, gniado-dereszowate, dereszowate']],
+    notes:['Wykazuje zdolność do pracy w kłusie','Głowa ciężka, kwadratowa, o prostym profilu; małe uszy, duże chrapy','Szyja krótka, umięśniona; grzywa obfita, falista','Kończyny mocne i krótkie, kopyta kształtne i mocne','Ogon zazwyczaj bardzo krótko obcięty','Na kończynach zazwyczaj rosną szczotki']},
+
+  { name:'Koń fryzyjski', group:'zimnokrwiste', sub:'Holandia (dawniej Fryzja) · typ pociągowy',
+    imgs:photos('fryzyjski',4),
+    facts:[['Użytkowanie','spacerowy, ujeżdżeniowy, zaprzęgowy; hipoterapia'],['Wysokość w kłębie','3-latek ok. 160 cm; min. 154 cm dla klaczy stadnej'],['Umaszczenie','wyłącznie kara (ogiery licencyjne w odcieniu kruczym); mała gwiazdka tylko u klaczy i wałachów']],
+    notes:['Bujna grzywa, ogon i szczotki pęcinowe; wysokie, efektowne chody','Głowa długa, oko duże i błyszczące, uszy małe; profil lekko szczupaczy lub prosty','Szyja wyniosła, lekko łabędzia, wysoko osadzona','Kłoda dobrze umięśniona, głęboko związana z piersią; żebra nie mogą być beczkowate','Chody: stęp sprężysty, kłus zamaszysty z wyraźną fazą zawieszenia, galop rytmiczny i okrągły','Hodowla: ścisła selekcja; jedynym organem uprawnionym do oceny koni i wpisu do księgi jest Holenderski Związek Hodowców Koni Fryzyjskich']},
+
+  // ---------- Polskie zimnokrwiste ----------
+  { name:'Konie sokólskie', group:'polskie', sub:'Polski koń zimnokrwisty · typ pośpieszno-roboczy',
+    imgs:photos('sokolski',3),
+    facts:[['Wysokość w kłębie','150–160 cm'],['Umaszczenie','kasztanowate z jasną grzywą i ogonem, gniada, karogniada']],
+    notes:['Silne, o dobrych chodach','Głowa o prostym profilu, duże łagodne oczy, czujne uszy','Szyja dość długa, muskularna i szeroka u podstawy','Łopatki dobrze uformowane, skośne; głęboka klatka piersiowa; wydatny kłąb','Grzbiet prosty; zad opadający skośnie, muskularny','Nogi mocne, kopyta twarde']},
+
+  { name:'Konie lidzbarsko-warmińskie', group:'polskie', sub:'Polski koń zimnokrwisty · typ pośpieszno-roboczy',
+    imgs:photos('lidzbarsko-warminski',1),
+    facts:[['Wysokość w kłębie','ok. 153 cm'],['Umaszczenie','przeważnie gniade lub kasztanowate'],['Domieszka krwi','północnoszwedzkiej i dole']],
+    notes:['Niewielki wzrost, mała kościstość','Małe wymagania żywieniowe, duża odporność i chęć do pracy']},
+
+  { name:'Konie łowicko-sochaczewskie', group:'polskie', sub:'Polski koń zimnokrwisty',
+    imgs:photos('lowicko-sochaczewski',1),
+    facts:[['Domieszka krwi','ardeńskiej i belgijskiej']],
+    notes:['Jedna z odmian polskiego konia zimnokrwistego (obok sokólskich, lidzbarsko-warmińskich i sztumskich)']},
+
+  { name:'Konie sztumskie', group:'polskie', sub:'Rasa zachowawcza · typ pośpieszno-roboczy',
+    imgs:photos('sztumski',2),
+    facts:[['Wysokość w kłębie','klacze 155–165 cm, ogiery 157–169 cm'],['Masa ciała','nawet do 1000 kg'],['Umaszczenie','wszystkie odmiany kasztanowatej, kara, siwa, ciemnogniada, gniada']],
+    notes:['Najcięższy regionalny typ konia zimnokrwistego hodowanego w Polsce','Wydajny kłus i stęp','Zad rozłupany; głowa duża, klinowata, o profilu prostym lub lekko garbatym','Szyja krótka, umięśniona; łopatki mocne','Program ochrony zasobów genetycznych: zachowanie genotypu w typie ciężkiego stępaka, o konstytucji limfatycznej i dużej masie ciała, umożliwiającej wydajną pracę w stępie z dużymi obciążeniami']},
+
+  // ---------- Juczne ----------
+  { name:'Konik polski', group:'juczne', sub:'Typ juczny · koń prymitywny (w typie kuca)',
+    imgs:photos('konik-polski',3,{1:'konik biłgorajski',2:'klacz ze źrebięciem — Roztoczański Park Narodowy'}),
+    facts:[['Przodek','tarpan'],['Użytkowanie','hipoterapia, zaprzęgi'],['Wysokość w kłębie','135–140 cm'],['Masa ciała','300–400 kg'],['Umaszczenie','bułane, typ myszate, z pręgą wzdłuż linii grzbietu']],
+    notes:['Silna, krępa budowa, w kształcie prostokąta','Głowa o szerokim czole i prostym profilu','Kłąb niezbyt wyraźny; skłonność do łękowatości grzbietu','Klatka piersiowa głęboka; brzuch pojemny, często obwisły; zad ścięty','Twardy róg kopyt — mogą pracować na ubitych drogach bez podków','Późno dojrzewa (3–5 lat)','Długowieczny, odporny na choroby i trudne warunki utrzymania']},
+
+  { name:'Rasa huculska (hucuł)', group:'juczne', sub:'Typ juczny · koń prymitywny · rasa koni górskich',
+    imgs:photos('hucul',5),
+    facts:[['Przodek','tarpan'],['Użytkowanie','rekreacja, turystyka górska, rajdy terenowe, zaprzęg, hipoterapia'],['Wysokość w kłębie','132–145 cm'],['Masa ciała','250–300 kg'],['Umaszczenie','gniade, myszate, srokate, kare'],['Pochodzenie','krzyżowana z miejscowymi kucami, uszlachetniona czystą krwią arabską']],
+    notes:['Typ zaprzęgowy, mały wzrost, budowa w formie prostokąta, krępa','Dobre zdrowie i odporność; dobry charakter, łagodne usposobienie','Dwa typy: pierwszy — masywny, mniej sucha tkanka, bardziej limfatyczny; drugi — mniej grubokościsty, bardziej kanciasty, suchy i bardzo mocny','Głowa podłużna; szyja krótka i mocna z bujną grzywą','Kłąb słabo zarysowany; łopatki silne, strome i krótkie — idealne do zaprzęgów','Tułów krótki i zwarty; grzbiet bardzo mocny, lędźwie dość szerokie; zad zwykle ścięty','Kończyny silne i krótkie, tylne czasem szablaste']},
+
+  { name:'Haflinger', group:'juczne', sub:'Typ juczny',
+    imgs:photos('haflinger',2),
+    facts:[['Wysokość w kłębie','140–155 cm'],['Masa ciała','400–500 kg'],['Umaszczenie','kasztanowate, ciemnokasztanowate z konopiastą grzywą i ogonem'],['Pochodzenie','krzyżowanie 4 ras: norycka, bośniacka, huculska, czysta krew arabska']],
+    notes:['Duża dzielność w terenie górzystym','Równie dobrze nadaje się do pracy pod siodłem']},
+
+  { name:'Kuc szetlandzki', group:'juczne', sub:'Typ juczny',
+    imgs:photos('kuc-szetlandzki',3),
+    facts:[['Wysokość w kłębie','90–107 cm'],['Masa ciała','130–170 kg'],['Umaszczenie','kare, ciemnogniade, gniade, kasztanowate, myszate — oprócz tarantowatego']],
+    notes:['Jedna z najmniejszych ras kuców — niski wzrost wynika z naturalnego procesu skarłowacenia','Głowa o prostym, suchym profilu; szyja mocna, łopatki długie, kłąb słabo zaznaczony','Kłoda masywna, klatka piersiowa głęboka, zad silny i okrągły','Kończyny krótkie, kopyta małe i twarde','Bujna grzywa i ogon, czasem szczotki pęcinowe']},
+
+  { name:'Kuc fiordzki (fiording)', group:'juczne', sub:'Norwegia · rasa prymitywna',
+    imgs:photos('kuc-fiordzki',2),
+    facts:[['Przodek','koń Przewalskiego'],['Wysokość w kłębie','130–150 cm'],['Umaszczenie','bułane z ciemną pręgą grzbietową, bujny jasny ogon i dwukolorowa grzywa']],
+    notes:['Niewielka głowa na potężnej szyi; krótkie, mocne nogi','Grzywa tradycyjnie strzyżona: stojący na sztorc czarny pas pośrodku szyi, obramowany krótszymi srebrno-białymi włosami','Uniwersalny kuc roboczy i pociągowy, niekiedy pod siodłem','Charakter dobry, spokojny, bywa uparty']},
+
+  { name:'Kuc feliński', group:'juczne', sub:'Polska · typ kuca wierzchowego',
+    imgs:photos('kuc-felinski',2),
+    facts:[['Pochodzenie','wyhodowany w Lublinie przez pracowników Uniwersytetu Przyrodniczego w Lublinie'],['Użytkowanie','wierzch dla dzieci, młodzieży i dorosłych; zaprzęg wyjazdowy, powożenie; hipoterapia; ekologiczne gospodarstwa']],
+    notes:['Polska populacja rasowa koni w typie kuca wierzchowego','Mały wzrostem, lecz o ogromnym potencjale użytkowym','Obecny w wielu szkółkach jeździeckich w całym kraju']},
+
+  { name:'Koń dulmeński (kuc)', group:'juczne', sub:'Typ juczny · Niemcy',
+    imgs:photos('kuc-dulmenski',1),
+    facts:[['Wysokość w kłębie','103–145 cm'],['Umaszczenie','jasnogniade, ciemnogniade, bułane; białe odmiany bardzo rzadkie']],
+    notes:['Głowa typowa dla kuca; szyja średniej długości; kłoda zwarta','Kończyny suche, mocne kopyta','Częsta pręga grzbietowa i pręgowanie na stawach kończyn — cechy koni prymitywnych','Duża dzielność użytkowa; dobre konie wierzchowe i zaprzęgowe','Jedyna w Niemczech populacja prawdziwie prymitywnych koni, wywodząca się od dzikich przodków, utrzymywana w naturalnych warunkach']},
+];
+
+// ---------- Pojęcia i typy (tekstowe fiszki) ----------
+const CONCEPTS = [
+  { q:'Konie gorącokrwiste — jakie mają cechy?', a:[
+    'Duża sprawność fizyczna, cechy konia sportowego',
+    'Użytkowane w sportach konnych i na wyścigach',
+    'Energiczne, przystosowane do pracy w szybkim ruchu',
+    'Żywy temperament i lekka budowa',
+    'Hodowane najczęściej z udziałem krwi koni angielskich lub arabskich']},
+  { q:'Konie zimnokrwiste — jakie mają cechy?', a:[
+    'Silne i masywne; spokojniejsze, mniej ruchliwe, potężniejsze niż gorącokrwiste',
+    'Konie robocze: prace rolnicze i transportowe, konie pociągowe',
+    'Zazwyczaj pracują w stępie („stępaki”)',
+    'Hodowane bez udziału krwi gorącokrwistych lub z bardzo małym jej udziałem',
+    'Niektóre rasy na pograniczu zimnokrwistych i kuców mają cechy obu typów']},
+  { q:'Które rasy są najbardziej znane wśród koni zimnokrwistych?', a:['Shire','Perszeron','Koń belgijski','Koń ardeński'] },
+  { q:'Kłusaki — co to za typ koni?', a:[
+    'Typ pospieszno-pociągowy; rasy specjalizujące się w szybkim poruszaniu się w kłusie',
+    'Najszybsze osobniki osiągają ponad 60 km/h w kłusie',
+    'Wyścigi rozgrywane w dwukołowych wózkach (sulkach) lub w siodle',
+    'Obejmują rasy: kłusaki amerykańskie (USA), orłowskie (Rosja), rosyjskie (Rosja — krzyżówka z amerykańskimi), francuskie (Francja)']},
+  { q:'Skróty ras: xx, oo, xxoo — co oznaczają?', a:[
+    'xx — pełna krew angielska (tabliczka czerwona)',
+    'oo — czysta krew arabska (tabliczka niebieska)',
+    'xxoo — koń angloarabski']},
+  { q:'Które rasy mają księgi stadne (wg prezentacji)?', a:[
+    '1. Rasa śląska — księga wstępna i główna',
+    '2. Rasa zimnokrwista — księga wstępna i główna',
+    '3. Polski koń sportowy — księga wstępna i główna',
+    '4. Rasa małopolska — księga wstępna i główna',
+    '5. Rasa wielkopolska — księga wstępna i główna',
+    '6. Rasa huculska — księga stadna',
+    '7. Konik polski — księga stadna']},
+  { q:'Najpopularniejsze niemieckie rasy koni półkrwi angielskiej w Polsce (i ich skróty)?', a:[
+    'trak. — koń trakeński','holszt. — koń holsztyński','han. — koń hanowerski','westf. — koń westfalski','old. — koń oldenburski']},
+  { q:'Co to jest WKKW?', a:[
+    'Wszechstronny Konkurs Konia Wierzchowego — olimpijska konkurencja jeździectwa, jeden z najbardziej widowiskowych sportów konnych (wspierany przez FEI)',
+    'Wszechstronny sprawdzian konia i jeźdźca, wymagający dużego doświadczenia',
+    'Zawody najczęściej trwają 3 dni — 3 różne próby sprawności jeźdźca i konia']},
+  { q:'Czym są palenia (piętna)?', a:[
+    'Piętna wypalane na ciele konia',
+    'Pozwalają bez trudu określić rasę']},
+  { q:'Polski koń zimnokrwisty — skąd się wziął i jakie są jego odmiany?', a:[
+    'Typ pośpieszno-roboczy; mały lub średniej miary koń hodowany w Polsce, genetycznie zbliżony do konia ardeńskiego',
+    'Powstał z krzyżowania polskich koni roboczych z końmi zimnokrwistymi z Niemiec, Francji i Belgii (ardeny, konie belgijskie) oraz Skandynawii',
+    'Silne konie o dużych walorach użytkowych, w tym dobrym chodzie; głównie kasztanowate',
+    'Coraz rzadziej używane do pracy — rośnie znaczenie jako eksportowych zwierząt rzeźnych',
+    'Odmiany: sokólskie, lidzbarsko-warmińskie, łowicko-sochaczewskie, sztumskie']},
+  { q:'Typ juczny (kuce) — jakie mają cechy?', a:[
+    'Konie niskiego wzrostu, o krótkim tułowiu, mocnym grzbiecie, twardych kopytach',
+    'Odważne, często uparte, doskonale przystosowane do poruszania się po trudnym terenie',
+    'Rasy: konik polski, hucuł, haflinger, kuc szetlandzki, kuc fiordzki, kuc feliński, koń dulmeński']},
+];
+
+// ---------- Piętna ----------
+const BRANDS_DE = [
+  { img:'img/pietno-de-1.jpg', name:'Rasa hanowerska', info:['Źrebięta — lewe udo','Klacze z licencją — lewa strona szyi'] },
+  { img:'img/pietno-de-2.jpg', name:'Rasa holsztyńska', info:['Źrebięta — lewe udo'] },
+  { img:'img/pietno-de-3.jpg', name:'Rasa oldenburska', info:['Lewe udo','Palenie premiowe — prawe udo'] },
+  { img:'img/pietno-de-4.jpg', name:'Rasa westfalska', info:['Źrebięta — lewe udo'] },
+  { img:'img/pietno-de-5.jpg', name:'Rasa wirtemberska', info:['Klacze zapisane do rejestru — prawe udo'] },
+  { img:'img/pietno-de-6.jpg', name:'Rasa wschodniopruska', info:['Źrebięta po uznanych ogierach oraz klacze z rejestru wstępnego i głównego — lewe udo'] },
+];
+const BRANDS_PL = [
+  { img:'img/pietno-pl-1.jpg', name:'Rasa śląska', info:['Księga wstępna i księga główna (dwa piętna na obrazku)','Piętno: koło'] },
+  { img:'img/pietno-pl-2.jpg', name:'Rasa zimnokrwista', info:['Księga wstępna i księga główna (dwa piętna na obrazku)','Piętno: podkowa'] },
+  { img:'img/pietno-pl-3.jpg', name:'Polski koń sportowy', info:['Księga wstępna i księga główna (dwa piętna na obrazku)','Piętno: litera R z krzyżem'] },
+  { img:'img/pietno-pl-4.jpg', name:'Rasa małopolska', info:['Księga wstępna i księga główna (dwa piętna na obrazku)','Piętno: tarcza'] },
+  { img:'img/pietno-pl-5.jpg', name:'Rasa wielkopolska', info:['Księga wstępna i księga główna (dwa piętna na obrazku)','Piętno: stylizowana dłoń'] },
+  { img:'img/pietno-pl-6.jpg', name:'Rasa huculska', info:['Księga stadna koni rasy huculskiej','Piętno: litera Γ w owalu'] },
+  { img:'img/pietno-pl-7.jpg', name:'Konik polski', info:['Księga stadna rasy konik polski','Piętno: jodełka w owalu'] },
+];
+
+// ============ DECKS ============
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const breedCards = BREEDS.map(b => ({ type:'breed', ...b }));
+const conceptCards = CONCEPTS.map(c => ({ type:'concept', ...c }));
+const brandCardsDe = BRANDS_DE.map(b => ({ type:'brand', ...b, sub:'Piętno niemieckie' }));
+const brandCardsPl = BRANDS_PL.map(b => ({ type:'brand', ...b, sub:'Piętno polskie' }));
+
+const DECKS = {
+  'breeds-all': { name:'🐴 Wszystkie rasy koni', cards: breedCards },
+  ...Object.fromEntries(Object.entries(GROUPS).map(([k,g]) =>
+    ['g-'+k, { name:`${g.emoji} ${g.name}`, cards: breedCards.filter(c => c.group === k) }])),
+  'concepts':  { name:'📖 Pojęcia i typy koni', cards: conceptCards },
+  'brands-de': { name:'🔥 Piętna — rasy niemieckie', cards: brandCardsDe },
+  'brands-pl': { name:'🔥 Piętna — rasy polskie', cards: brandCardsPl },
+};
+
+// ============ HOME ============
+function renderHome() {
+  const box = document.getElementById('home-content');
+  const deckHtml = (key, emoji, name, desc, big) => `
+    <div class="deck-card${big ? ' big' : ''}" onclick="startDeck('${key}')">
+      <span class="deck-emoji">${emoji}</span>
+      <div>
+        <div class="deck-name">${esc(name)}</div>
+        ${desc ? `<div class="deck-desc">${esc(desc)}</div>` : ''}
+        <div class="deck-count">${DECKS[key].cards.length} fiszek</div>
+      </div>
+    </div>`;
+  box.innerHTML = `
+    <div class="deck-grid">${deckHtml('breeds-all','🐴','Wszystkie rasy koni','Zdjęcia i opisy wszystkich ras z prezentacji',true)}</div>
+    <div class="section-label">Rasy wg typu</div>
+    <div class="deck-grid">${Object.entries(GROUPS).map(([k,g]) => deckHtml('g-'+k, g.emoji, g.name, g.desc)).join('')}</div>
+    <div class="section-label">Teoria i piętna</div>
+    <div class="deck-grid">
+      ${deckHtml('concepts','📖','Pojęcia i typy koni','Gorącokrwiste, zimnokrwiste, kłusaki, WKKW…')}
+      ${deckHtml('brands-de','🔥','Piętna — rasy niemieckie','Rozpoznaj rasę po piętnie')}
+      ${deckHtml('brands-pl','🔥','Piętna — rasy polskie','Rozpoznaj rasę po piętnie')}
+    </div>`;
+}
+
+// ============ STATE ============
+let deck = [];
+let deckName = '';
+let idx = 0;
+let isFlipped = false;
+let photoIdx = 0;
+
+// ============ NAVIGATION ============
+function showStudyUi() {
+  document.getElementById('done-msg').style.display = 'none';
+  document.getElementById('card-stage').style.display = '';
+  document.getElementById('nav-buttons-wrap').style.display = '';
+  document.getElementById('key-hint-wrap').style.display = '';
+}
+
+function startDeck(key) {
+  deck = DECKS[key].cards.slice();
+  deckName = DECKS[key].name;
+  idx = 0; isFlipped = false;
+  document.getElementById('study-deck-name').textContent = deckName;
+  document.getElementById('screen-home').classList.add('hidden');
+  document.getElementById('screen-study').style.display = 'flex';
+  document.getElementById('screen-study').classList.add('active');
+  showStudyUi();
+  renderCard();
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById('screen-home').classList.remove('hidden');
+  document.getElementById('screen-study').style.display = 'none';
+  document.getElementById('screen-study').classList.remove('active');
+}
+
+function shuffleDeck() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  idx = 0; isFlipped = false;
+  showStudyUi();
+  renderCard();
+}
+
+function restartDeck() {
+  idx = 0; isFlipped = false;
+  showStudyUi();
+  renderCard();
+}
+
+function nextCard() {
+  if (idx >= deck.length - 1) {
+    document.getElementById('card-stage').style.display = 'none';
+    document.getElementById('nav-buttons-wrap').style.display = 'none';
+    document.getElementById('key-hint-wrap').style.display = 'none';
+    document.getElementById('done-msg').style.display = 'block';
+    document.getElementById('progress-label').textContent = deck.length + ' / ' + deck.length;
+    document.getElementById('progress-pct').textContent = '100%';
+    document.getElementById('progress-fill').style.width = '100%';
+    return;
+  }
+  idx++; isFlipped = false;
+  renderCard();
+}
+
+function prevCard() {
+  if (idx <= 0) return;
+  idx--; isFlipped = false;
+  renderCard();
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('card-inner').classList.toggle('flipped', isFlipped);
+}
+
+// ============ PHOTOS ============
+function showPhoto() {
+  const card = deck[idx];
+  const front = document.getElementById('card-front-face');
+  const p = card.imgs[photoIdx];
+  front.innerHTML = `
+    <div class="photo-bg" style="background-image:url('${p.f}')"></div>
+    <img class="breed-img" src="${p.f}" alt="Zdjęcie konia">
+    ${p.cap ? `<div class="photo-cap">${esc(p.cap)}</div>` : ''}
+    ${card.imgs.length > 1 ? `<button class="photo-btn" onclick="event.stopPropagation(); nextPhoto()" title="Następne zdjęcie">📷 ${photoIdx+1} / ${card.imgs.length}</button>` : ''}
+    <div class="tap-hint">Jaka to rasa? Kliknij, aby zobaczyć odpowiedź</div>`;
+}
+
+function nextPhoto() {
+  const card = deck[idx];
+  if (!card || card.type !== 'breed' || card.imgs.length < 2) return;
+  photoIdx = (photoIdx + 1) % card.imgs.length;
+  showPhoto();
+}
+
+// ============ RENDER ============
+function factsHtml(facts) {
+  if (!facts || !facts.length) return '';
+  return `<dl class="facts">${facts.map(([l,v]) => `<div class="fact"><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+}
+function notesHtml(notes) {
+  if (!notes || !notes.length) return '';
+  const isSub = n => /^[a-z]\) |:$/.test(n);
+  return `<ul class="notes">${notes.map(n => `<li class="${isSub(n) ? 'sub' : ''}">${esc(n)}</li>`).join('')}</ul>`;
+}
+
+function renderCard() {
+  const card = deck[idx];
+  const inner = document.getElementById('card-inner');
+  const front = document.getElementById('card-front-face');
+  const back  = document.getElementById('card-back-face');
+
+  // reset obrotu bez animacji
+  inner.style.transition = 'none';
+  inner.classList.remove('flipped');
+  photoIdx = 0;
+
+  if (card.type === 'breed') {
+    front.classList.add('has-img');
+    showPhoto();
+    back.innerHTML = `<div class="back-scroll">
+      <div class="back-name">${esc(card.name)}</div>
+      <div class="back-sub">${esc(card.sub)}</div>
+      ${factsHtml(card.facts)}${notesHtml(card.notes)}</div>`;
+  } else if (card.type === 'brand') {
+    front.classList.add('has-img');
+    front.innerHTML = `
+      <div class="photo-bg white"></div>
+      <img class="breed-img" src="${card.img}" alt="Piętno">
+      <div class="tap-hint">Której rasy to piętno? Kliknij, aby zobaczyć odpowiedź</div>`;
+    back.innerHTML = `<div class="back-scroll">
+      <div class="back-name">${esc(card.name)}</div>
+      <div class="back-sub">${esc(card.sub)}</div>
+      ${notesHtml(card.info)}</div>`;
+  } else {
+    front.classList.remove('has-img');
+    front.innerHTML = `
+      <div class="card-cat-badge">Pojęcia i typy koni</div>
+      <div class="word-front-text">${esc(card.q)}</div>
+      <div class="tap-hint">Kliknij, aby zobaczyć odpowiedź</div>`;
+    back.innerHTML = `<div class="back-scroll">
+      <div class="back-name" style="font-size:1.15rem;margin-bottom:1rem">${esc(card.q)}</div>
+      ${notesHtml(card.a)}</div>`;
+  }
+
+  inner.offsetHeight; // reflow
+  inner.style.transition = '';
+
+  const pct = deck.length > 1 ? Math.round((idx / (deck.length - 1)) * 100) : 100;
+  document.getElementById('progress-label').textContent = (idx + 1) + ' / ' + deck.length;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = false;
+}
+
+// ============ KEYBOARD ============
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('screen-study').classList.contains('active')) return;
+  if (document.getElementById('done-msg').style.display === 'block') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); nextCard(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevCard(); }
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  else if (e.key === 'f' || e.key === 'F') { nextPhoto(); }
+});
+
+// ============ THEMES ============
+function setTheme(theme) {
+  document.body.className = theme;
+  document.querySelectorAll('.theme-dot').forEach(d => d.classList.toggle('active', d.dataset.theme === theme));
+  try { localStorage.setItem('fiszki-theme', theme); } catch (e) {}
+}
+document.querySelectorAll('.theme-dot').forEach(dot => {
+  dot.addEventListener('click', () => setTheme(dot.dataset.theme));
+});
+try {
+  const saved = localStorage.getItem('fiszki-theme');
+  if (saved && /^theme-(light|dark|pastel)$/.test(saved)) setTheme(saved);
+} catch (e) {}
+
+renderHome();
+</script>
+</body>
+</html>
